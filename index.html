@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Układ Kolumnowy</title>
+    <style>
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            height: 100vh;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            width: 800px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            border-left: 1px solid black;
+            border-right: 1px solid black;
+        }
+
+        .header {
+            height: 80px;
+            border-top: 1px solid black;
+            border-bottom: 1px solid black;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+        }
+
+        .content-section {
+            display: flex; /* Ustawia kolumny w jednym rzędzie */
+            flex-grow: 1; /* Wypełnia całą dostępną przestrzeń między nagłówkiem a stopką */
+            border-bottom: 1px solid black;
+        }
+
+        .column {
+            width: 25%; /* 4 kolumny po 25% szerokości */
+            height: 100%;
+            border-right: 1px solid black;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            text-align: center;
+            padding: 5px;
+            box-sizing: border-box;
+        }
+
+        /* Usunięcie prawej ramki z ostatniej kolumny, aby nie dublowała ramki kontenera */
+        .column:last-child {
+            border-right: none;
+        }
+
+        .footer {
+            height: 80px;
+            border-bottom: 1px solid black;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">Blok nagłówkowy</div>
+        
+        <div class="content-section">
+            <div class="column">Pierwszy blok sekcji</div>
+            <div class="column">Drugi blok sekcji</div>
+            <div class="column">Trzeci blok sekcji</div>
+            <div class="column">Czwarty blok sekcji</div>
+        </div>
+
+        <div class="footer">Blok stopki</div>
+    </div>
+
+</body>
+</html>
